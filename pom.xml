@@ -48,7 +48,7 @@
                 </configuration>
             </plugin>
 
-            <!-- Add exec plugin to run the main method -->
+            <!-- Add exec plugin to run the main methodd -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
