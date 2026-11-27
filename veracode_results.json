@@ -1,0 +1,121 @@
+{
+   "_links": {
+      "root": {
+         "href": "/",
+         "name": "",
+         "templated": false
+      },
+      "self": {
+         "href": "/scans/89b5c7b4-4505-42bc-9aa7-8a67eb02cf2b/findings",
+         "name": "",
+         "templated": false
+      },
+      "help": {
+         "href": "https://docs.veracode.com/",
+         "name": "",
+         "templated": false
+      },
+      "create": {
+         "href": "",
+         "name": "",
+         "templated": false
+      },
+      "start": {
+         "href": "",
+         "name": "",
+         "templated": false
+      },
+      "details": {
+         "href": "",
+         "name": "",
+         "templated": false
+      },
+      "upload": {
+         "href": "",
+         "name": "",
+         "templated": false
+      },
+      "cancel": {
+         "href": "",
+         "name": "",
+         "templated": false
+      }
+   },
+   "scan_id": "89b5c7b4-4505-42bc-9aa7-8a67eb02cf2b",
+   "scan_status": "SUCCESS",
+   "message": "Scan successful. Results size: 3149 bytes",
+   "modules": [
+      "genai-log-test-edge-1.0-SNAPSHOT.jar"
+   ],
+   "modules_count": 1,
+   "findings": [
+      {
+         "title": "java.lang.Throwable.printStackTrace",
+         "issue_id": 1000,
+         "image_path": "file:/tmp/tmp9alg3or1/binary/genai-log-test-edge-1.0-SNAPSHOT.jar#zip:StackTraceServlet",
+         "gob": "B",
+         "severity": 2,
+         "issue_type_id": "taint",
+         "issue_type": "Information Exposure Through an Error Message",
+         "cwe_id": "209",
+         "exploit_level": "0",
+         "display_text": "\u003cspan\u003e The application calls the java.lang.Throwable.printStackTrace() function, which may expose information about the application logic or other details such as the names and versions of the application container and associated components.  This information can be useful in executing other attacks and can also enable the attacker to target known vulnerabilities in application components. printStackTrace() was called on the e object, which contains data from an error message (possibly containing untrusted data). The data from an error message (possibly containing untrusted data) originated from an earlier call to java.lang.Throwable.printStackTrace. The data from an error message (possibly containing untrusted data) is directed into an output stream returned by jakarta.servlet.ServletResponse.getWriter.\u003c/span\u003e \u003cspan\u003eEnsure that error codes or other messages returned to end users are not overly verbose.  Sanitize all messages of any sensitive information that is not absolutely necessary.\u003c/span\u003e \u003cspan\u003eReferences: \u003ca href=\"https://cwe.mitre.org/data/definitions/209.html\"\u003eCWE-209\u003c/a\u003e\u003c/span\u003e",
+         "files": {
+            "source_file": {
+               "file": "StackTraceServlet.java",
+               "upload_file": "StackTraceServlet.java",
+               "line": 19,
+               "function_name": "doGet",
+               "qualified_function_name": "StackTraceServlet.doGet",
+               "function_prototype": "void doGet(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)",
+               "scope": "StackTraceServlet"
+            }
+         },
+         "flaw_match": {
+            "procedure_hash": "10744352",
+            "prototype_hash": "3855453142",
+            "flaw_hash": "3765405848",
+            "flaw_hash_count": 1,
+            "flaw_hash_ordinal": 1,
+            "cause_hash": "153293750",
+            "cause_hash_count": 1,
+            "cause_hash_ordinal": 1,
+            "cause_hash2": "1522093433",
+            "cause_hash2_ordinal": "2"
+         },
+         "stack_dumps": {
+            "stack_dump": [
+               {
+                  "Frame": [
+                     {
+                        "FrameId": "0",
+                        "FunctionName": "doGet",
+                        "SourceFile": "StackTraceServlet.java",
+                        "SourceLine": "18",
+                        "SourceFileId": "2",
+                        "StatementText": {},
+                        "QualifiedFunctionName": "StackTraceServlet.doGet",
+                        "FunctionPrototype": "void doGet(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)",
+                        "RelativeLocation": "91"
+                     },
+                     {
+                        "FrameId": "1",
+                        "FunctionName": "doGet",
+                        "SourceFile": "StackTraceServlet.java",
+                        "SourceLine": "18",
+                        "SourceFileId": "2",
+                        "StatementText": {},
+                        "VarNames": "/**X-VC scoperef targetid=\"32227\" */e/**X-VC /scoperef */.printStackTrace(/**X-VC scoperef targetid=\"9607\" */resp/**X-VC /scoperef */.getWriter())",
+                        "QualifiedFunctionName": "StackTraceServlet.doGet",
+                        "FunctionPrototype": "void doGet(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)",
+                        "RelativeLocation": "91"
+                     }
+                  ]
+               }
+            ]
+         },
+         "flaw_details_link": "https://downloads.veracode.com/securityscan/cwe/v4/java/209.html"
+      }
+   ],
+   "selected_modules": []
+}
